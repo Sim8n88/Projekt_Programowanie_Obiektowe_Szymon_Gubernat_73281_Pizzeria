@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Pizzeria.Models.Klasy.Dodatek">
+    <Position X="17.75" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAAAAAgASAAAAAAAAAAAgAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\Dodatek.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Dostawca">
+    <Position X="2.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAAAAAgAEAAEAAAQAAAAAAAAAAACAEAABAAA=</HashCode>
+      <FileName>Models\Klasy\Dostawca.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Klient">
+    <Position X="0.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAAAEAAAAAAAgAAAgAAAAAAAAAAAQ=</HashCode>
+      <FileName>Models\Klasy\Klient.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Osoba">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIACAAAAAIAAAAAEAAEAAAEAAAwAAAAAAAAAAAABAAA=</HashCode>
+      <FileName>Models\Klasy\Osoba.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Napoj">
+    <Position X="18.25" Y="1.5" Width="1.5" />
+    <InheritanceLine Type="Pizzeria.Models.Klasy.Produkt" FixedToPoint="true">
+      <Path>
+        <Point X="17" Y="1.25" />
+        <Point X="17" Y="0.875" />
+        <Point X="20.125" Y="0.875" />
+        <Point X="20.125" Y="4.396" />
+        <Point X="18.25" Y="4.396" />
+        <Point X="18.25" Y="4.021" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAkAABAAAAAAAAAgAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\Napoj.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Pizza">
+    <Position X="14.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAgAAAQJAAAAAAEAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\Pizza.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.PozycjaZamowienia">
+    <Position X="7.5" Y="5.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AABCAAAAAAAAAAAUAIAAAAAAAAAAAAAAAACBAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\PozycjaZamowienia.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Produkt">
+    <Position X="16.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAABAAAAQAAAAAAAIAEAgAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\Produkt.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.StrefaDostawy">
+    <Position X="10.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAAAAAAAwAAAAIAAAAABgAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\StrefaDostawy.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.Zamowienie">
+    <Position X="7.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQCAAAFAQAAAAAAAABAABQAAIAAAAAQAAIAAAAChAA=</HashCode>
+      <FileName>Models\Klasy\Zamowienie.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.ZamowienieNaWynos">
+    <Position X="5" Y="3.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAIAAQEAAAAAAAAAAAAAAAQAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Klasy\ZamowienieNaWynos.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Pizzeria.Models.Klasy.ZamowienieZDostawa">
+    <Position X="10" Y="1.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAEAAAAAQAAEAYAAAAQAAAAAAAAAAE=</HashCode>
+      <FileName>Models\Klasy\ZamowienieZDostawa.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
