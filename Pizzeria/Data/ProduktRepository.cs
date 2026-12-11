@@ -8,7 +8,7 @@ namespace Pizzeria.Data
 {
     public class ProduktRepository
     {
-        
+
         private static (string typ, object rozmiar, object pojemnosc) Rozpoznaj(Produkt produkt)
         {
             if (produkt is Pizza pizza)
@@ -22,11 +22,12 @@ namespace Pizzeria.Data
             throw new ArgumentException("Nieznany typ produktu");
         }
 
-        private static void ZapiszDodatki(SqliteConnection polaczenie, int pizzaId, Pizza pizza)
+        private static void ZapiszDodatki(SqliteConnection polaczenie, SqliteTransaction transakcja, int pizzaId, Pizza pizza)
         {
             foreach (Dodatek dodatek in pizza.Dodatki)
             {
                 var cmd = polaczenie.CreateCommand();
+                cmd.Transaction = transakcja;
                 cmd.CommandText = "INSERT INTO PizzaDodatki (PizzaId, DodatekId) VALUES (@pizza, @dodatek);";
                 cmd.Parameters.AddWithValue("@pizza", pizzaId);
                 cmd.Parameters.AddWithValue("@dodatek", dodatek.Id);
@@ -39,7 +40,9 @@ namespace Pizzeria.Data
             var (typ, rozmiar, pojemnosc) = Rozpoznaj(produkt);
 
             using var polaczenie = Baza.PolaczZBaza();
+            using var transakcja = polaczenie.BeginTransaction();
             var cmd = polaczenie.CreateCommand();
+            cmd.Transaction = transakcja;
             cmd.CommandText = "INSERT INTO Produkty (Typ, Nazwa, CenaBazowa, Rozmiar, PojemnoscMl) VALUES (@typ, @nazwa, @cena, @rozmiar, @pojemnosc);";
             cmd.Parameters.AddWithValue("@typ", typ);
             cmd.Parameters.AddWithValue("@nazwa", produkt.Nazwa);
@@ -54,8 +57,9 @@ namespace Pizzeria.Data
 
             if (produkt is Pizza pizza)
             {
-                ZapiszDodatki(polaczenie, noweId, pizza);
+                ZapiszDodatki(polaczenie, transakcja, noweId, pizza);
             }
+            transakcja.Commit();
             return noweId;
         }
 
@@ -88,7 +92,7 @@ namespace Pizzeria.Data
                 }
             }
 
-      
+
             foreach (Produkt produkt in lista)
             {
                 if (produkt is Pizza pizza)
@@ -111,7 +115,9 @@ namespace Pizzeria.Data
             var (typ, rozmiar, pojemnosc) = Rozpoznaj(produkt);
 
             using var polaczenie = Baza.PolaczZBaza();
+            using var transakcja = polaczenie.BeginTransaction();
             var cmd = polaczenie.CreateCommand();
+            cmd.Transaction = transakcja;
             cmd.CommandText = "UPDATE Produkty SET Nazwa=@nazwa, CenaBazowa=@cena, Rozmiar=@rozmiar, PojemnoscMl=@pojemnosc WHERE Id=@id;";
             cmd.Parameters.AddWithValue("@nazwa", produkt.Nazwa);
             cmd.Parameters.AddWithValue("@cena", produkt.Cena_Bazowa);
@@ -123,26 +129,33 @@ namespace Pizzeria.Data
             if (produkt is Pizza pizza)
             {
                 var cmdUsun = polaczenie.CreateCommand();
+                cmdUsun.Transaction = transakcja;
                 cmdUsun.CommandText = "DELETE FROM PizzaDodatki WHERE PizzaId=@id;";
                 cmdUsun.Parameters.AddWithValue("@id", produkt.Id);
                 cmdUsun.ExecuteNonQuery();
-                ZapiszDodatki(polaczenie, produkt.Id, pizza);
+                ZapiszDodatki(polaczenie, transakcja, produkt.Id, pizza);
             }
+            transakcja.Commit();
         }
 
         public void Usun(int id)
         {
             using var polaczenie = Baza.PolaczZBaza();
+            using var transakcja = polaczenie.BeginTransaction();
 
             var cmdDodatki = polaczenie.CreateCommand();
+            cmdDodatki.Transaction = transakcja;
             cmdDodatki.CommandText = "DELETE FROM PizzaDodatki WHERE PizzaId=@id;";
             cmdDodatki.Parameters.AddWithValue("@id", id);
             cmdDodatki.ExecuteNonQuery();
 
             var cmd = polaczenie.CreateCommand();
+            cmd.Transaction = transakcja;
             cmd.CommandText = "DELETE FROM Produkty WHERE Id=@id;";
             cmd.Parameters.AddWithValue("@id", id);
             cmd.ExecuteNonQuery();
+
+            transakcja.Commit();
         }
     }
 }

@@ -24,11 +24,12 @@ namespace Pizzeria.Data
             throw new ArgumentException("Nieznany typ zamówienia");
         }
 
-        private static void ZapiszPozycje(SqliteConnection polaczenie, int zamowienieId, Zamowienie zamowienie)
+        private static void ZapiszPozycje(SqliteConnection polaczenie, SqliteTransaction transakcja, int zamowienieId, Zamowienie zamowienie)
         {
             foreach (PozycjaZamowienia pozycja in zamowienie.Pozycje)
             {
                 var cmd = polaczenie.CreateCommand();
+                cmd.Transaction = transakcja;
                 cmd.CommandText = "INSERT INTO PozycjeZamowienia (ZamowienieId, ProduktId, Ilosc, CenaJednostkowa) VALUES (@zamowienie, @produkt, @ilosc, @cena);";
                 cmd.Parameters.AddWithValue("@zamowienie", zamowienieId);
                 cmd.Parameters.AddWithValue("@produkt", pozycja.Produkt.Id);
@@ -43,7 +44,9 @@ namespace Pizzeria.Data
             var (typ, godzina, adres, strefaId, dostawcaId) = Rozpoznaj(zamowienie);
 
             using var polaczenie = Baza.PolaczZBaza();
+            using var transakcja = polaczenie.BeginTransaction();
             var cmd = polaczenie.CreateCommand();
+            cmd.Transaction = transakcja;
             cmd.CommandText = "INSERT INTO Zamowienia (Typ, KlientId, Status, DataZlozenia, GodzinaOdbioru, AdresDostawy, StrefaId, DostawcaId) VALUES (@typ, @klient, @status, @data, @godzina, @adres, @strefa, @dostawca);";
             cmd.Parameters.AddWithValue("@typ", typ);
             cmd.Parameters.AddWithValue("@klient", zamowienie.Klient.Id);
@@ -59,7 +62,8 @@ namespace Pizzeria.Data
             cmd.Parameters.Clear();
             int noweId = Convert.ToInt32(cmd.ExecuteScalar());
 
-            ZapiszPozycje(polaczenie, noweId, zamowienie);
+            ZapiszPozycje(polaczenie, transakcja, noweId, zamowienie);
+            transakcja.Commit();
             return noweId;
         }
 
@@ -132,7 +136,9 @@ namespace Pizzeria.Data
             var (_, godzina, adres, strefaId, dostawcaId) = Rozpoznaj(zamowienie);
 
             using var polaczenie = Baza.PolaczZBaza();
+            using var transakcja = polaczenie.BeginTransaction();
             var cmd = polaczenie.CreateCommand();
+            cmd.Transaction = transakcja;
             cmd.CommandText = "UPDATE Zamowienia SET KlientId=@klient, Status=@status, GodzinaOdbioru=@godzina, AdresDostawy=@adres, StrefaId=@strefa, DostawcaId=@dostawca WHERE Id=@id;";
             cmd.Parameters.AddWithValue("@klient", zamowienie.Klient.Id);
             cmd.Parameters.AddWithValue("@status", (int)zamowienie.Status);
@@ -144,25 +150,32 @@ namespace Pizzeria.Data
             cmd.ExecuteNonQuery();
 
             var cmdUsun = polaczenie.CreateCommand();
+            cmdUsun.Transaction = transakcja;
             cmdUsun.CommandText = "DELETE FROM PozycjeZamowienia WHERE ZamowienieId=@id;";
             cmdUsun.Parameters.AddWithValue("@id", zamowienie.Id);
             cmdUsun.ExecuteNonQuery();
-            ZapiszPozycje(polaczenie, zamowienie.Id, zamowienie);
+            ZapiszPozycje(polaczenie, transakcja, zamowienie.Id, zamowienie);
+            transakcja.Commit();
         }
 
-        public void Usun(int id) 
+        public void Usun(int id)
         {
             using var polaczenie = Baza.PolaczZBaza();
+            using var transakcja = polaczenie.BeginTransaction();
 
             var cmdPozycje = polaczenie.CreateCommand();
+            cmdPozycje.Transaction = transakcja;
             cmdPozycje.CommandText = "DELETE FROM PozycjeZamowienia WHERE ZamowienieId=@id;";
             cmdPozycje.Parameters.AddWithValue("@id", id);
             cmdPozycje.ExecuteNonQuery();
 
             var cmd = polaczenie.CreateCommand();
+            cmd.Transaction = transakcja;
             cmd.CommandText = "DELETE FROM Zamowienia WHERE Id=@id;";
             cmd.Parameters.AddWithValue("@id", id);
             cmd.ExecuteNonQuery();
+
+            transakcja.Commit();
         }
     }
 }
