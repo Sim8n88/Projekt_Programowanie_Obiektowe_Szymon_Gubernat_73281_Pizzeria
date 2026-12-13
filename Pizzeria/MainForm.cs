@@ -146,6 +146,12 @@ namespace Pizzeria
 
             var wybrana = (StrefaDostawy)dgvStrefy.CurrentRow.DataBoundItem;
 
+            if (_zamowieniaRepo.PobierzWszystkie().Any(z => z is ZamowienieZDostawa d && d.Strefa.Id == wybrana.Id))
+            {
+                MessageBox.Show("Nie można usunąć strefy używanej w zamówieniu.");
+                return;
+            }
+
             var odpowiedz = MessageBox.Show(
                 "Czy na pewno usunąć strefę „" + wybrana.Nazwa + "”?",
                 "Potwierdzenie",
@@ -252,6 +258,12 @@ namespace Pizzeria
 
             var wybrany = (Klient)dgvKlienci.CurrentRow.DataBoundItem;
 
+            if (_zamowieniaRepo.PobierzWszystkie().Any(z => z.Klient.Id == wybrany.Id))
+            {
+                MessageBox.Show("Nie można usunąć klienta, który ma zamówienia.");
+                return;
+            }
+
             var odpowiedz = MessageBox.Show(
                 "Czy na pewno usunąć klienta „" + wybrany.Imie + " " + wybrany.Nazwisko + "”?",
                 "Potwierdzenie",
@@ -264,7 +276,6 @@ namespace Pizzeria
                 OdswiezKlientow();
             }
         }
-
         private void btnDodajDostawce_Click(object sender, EventArgs e)
         {
             using (var okno = new DostawcaForm())
@@ -305,6 +316,12 @@ namespace Pizzeria
 
             var wybrany = (Dostawca)dgvDostawcy.CurrentRow.DataBoundItem;
 
+            if (_zamowieniaRepo.PobierzWszystkie().Any(z => z is ZamowienieZDostawa d && d.Dostawca != null && d.Dostawca.Id == wybrany.Id))
+            {
+                MessageBox.Show("Nie można usunąć dostawcy przypisanego do zamówienia.");
+                return;
+            }
+
             var odpowiedz = MessageBox.Show(
                 "Czy na pewno usunąć dostawcę „" + wybrany.Imie + " " + wybrany.Nazwisko + "”?",
                 "Potwierdzenie",
@@ -317,7 +334,6 @@ namespace Pizzeria
                 OdswiezDostawcow();
             }
         }
-
         private void btnDodajProdukt_Click(object sender, EventArgs e)
         {
             using (var okno = new ProduktForm())
@@ -358,6 +374,12 @@ namespace Pizzeria
 
             var wiersz = (ProduktWiersz)dgvProdukty.CurrentRow.DataBoundItem;
 
+            if (_zamowieniaRepo.PobierzWszystkie().Any(z => z.Pozycje.Any(p => p.Produkt.Id == wiersz.Produkt.Id)))
+            {
+                MessageBox.Show("Nie można usunąć produktu, który jest w zamówieniu.");
+                return;
+            }
+
             var odpowiedz = MessageBox.Show(
                 "Czy na pewno usunąć produkt „" + wiersz.Nazwa + "”?",
                 "Potwierdzenie",
@@ -370,7 +392,6 @@ namespace Pizzeria
                 OdswiezProdukty();
             }
         }
-
         private void btnNoweZamowienie_Click(object sender, EventArgs e)
         {
             using (var okno = new ZamowienieForm())
